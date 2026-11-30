@@ -1,279 +1,104 @@
-# OFFERtrust
-
-> A secure, privacy-preserving recruitment offer verification and fraud prevention platform built with FastAPI, SQLite, Pydantic v2, and vanilla HTML/CSS/JS.
-
-OFFERtrust empowers candidates, HR professionals, and enterprises to upload, analyze, verify, and share employment offers with cryptographic integrity, fine-grained consent controls, explainable fraud detection, and an evidence-backed blacklist.
-
----
-
-## 1. The Personas & The Problem
-
-| Persona | Core Pain Points | OFFERtrust Solution |
-|---|---|---|
-| **Candidate** | Cannot prove an offer is authentic; vulnerable to upfront equipment/training fee scams; risks privacy by sharing unredacted offer letters during salary negotiations. | Uploads offer to run instant AI/heuristic fraud checks; receives cryptographic verification; shares granular, field-redacted compensation details via revocable consent links. |
-| **HR Professional** | Flooded with fabricated counter-offer letters during compensation negotiations; lacks cross-company channels to verify counter-offers without leaking candidate identity. | Accesses a dedicated queue to verify genuine offers issued under their corporate domain; signs decisions with tamper-evident HMAC stamps; inspects candidate-shared verified offers. |
-| **Company** | Corporate brand and executive signatures hijacked by fraudulent recruiting rings, damaging talent brand and triggering candidate backlash. | Tracks imposter activity via structured fraud reports; initiates domain verification; submits evidence-backed blacklist entries and takedown evidence. |
-| **Platform Admin** | Faces liability and arbitrariness when moderating scam allegations; needs transparent, verifiable audit trails. | Acts as an impartial referee; adjudicates fraud reports with mandatory evidence attachments; enforces due-process blacklist appeals with tamper-evident audit logs. |
-
----
-
-## 2. System Architecture
-
+OFFERtrust
+> Check a job offer before you trust it. Upload it, get an explainable fraud score, and let the employer confirm it.
+OFFERtrust is a web application for checking recruitment offer letters. A candidate uploads an offer (PDF, PNG/JPG or text), the app pulls out the key fields and runs eleven fraud checks, and the result is a trust score from 0 to 100 with a plain-language reason for every check that fired. HR staff at the named company can then confirm or reject the offer, and the decision is signed with an HMAC stamp. Candidates can share chosen fields of a verified offer with someone else for a limited time. Admins review scam reports and keep an evidence-backed blacklist.
+It is a FastAPI backend with a plain HTML, CSS and JavaScript frontend (no build step), stored in SQLite by default.
+Who it is for
+Role	What they do
+Candidate	Uploads an offer, reads the score and the reasons behind it, shares selected fields of a verified offer with an email address for a limited time, and can revoke that share. Anyone signed in can report a scam.
+HR	Sees the queue of pending offers that name their company and confirms or rejects them. The decision is stored with a tamper-evident stamp.
+Company admin	Has the same verification rights as HR for their company. Must register with an email on the company's domain.
+Platform admin	Reviews fraud reports, creates blacklist entries (each needs an accepted report with an evidence file) and resolves appeals. Cannot be self-registered.
+Main features
+Upload of PDF, PNG, JPG or TXT offers, up to 5 MB, checked by file signature and not just by extension.
+Field extraction (company, role, pay, dates, HR contact) with Google Gemini when a key is set, otherwise with built-in rules.
+Eleven transparent fraud signals and a rule-based score (see below). The only AI-driven input is one optional signal, `ai_scam_language`, which is skipped when no Gemini key is set.
+HR verification queue with HMAC-SHA256 stamps that are re-checked every time a record is read.
+Consent-based sharing: choose the fields, set an expiry (at most 90 days), revoke at any time. Each view is written to the audit log.
+Fraud reports with optional evidence, a public blacklist, appeals, and an audit log of key actions.
+Compensation figures and the extracted offer data are encrypted in the database with Fernet.
+How the fraud check works
 ```mermaid
-flowchart TD
-    subgraph Client["Presentation Layer (WCAG 2.2 AA)"]
-        UI["Vanilla HTML5 / CSS3 / ES Modules<br/>(Zero Build Step · Strict CSP script-src 'self')"]
-    end
-
-    subgraph Middleware["Defensive Middleware & Core Security"]
-        CSRF["Double-Submit CSRF Middleware"]
-        SecHeaders["Security Headers (CSP, HSTS, X-Frame DENY, nosniff)"]
-        RateLimiter["In-Memory Sliding-Window Rate Limiters"]
-        JWTAuth["HttpOnly SameSite=Strict Cookie JWT Auth (Argon2id)"]
-    end
-
-    subgraph APILayer["FastAPI Router Layer"]
-        R_Auth["/api/auth<br/>(Login, Register, Quick Access, Me)"]
-        R_Offers["/api/offers<br/>(Upload, Analysis, Detail, SimHash)"]
-        R_Verify["/api/offers/{id}/verify & /api/hr/queue<br/>(HMAC-SHA256 Verification)"]
-        R_Consent["/api/offers/{id}/consents & /api/shared/offers<br/>(Field-Level Masking & Expiry)"]
-        R_Reports["/api/reports & /api/blacklist<br/>(Evidence-Backed Due Process)"]
-        R_Health["/health & /api/health<br/>(Liveness & Readiness Probes)"]
-    end
-
-    subgraph ServiceLayer["Business Logic & Domain Services"]
-        S_Extract["Extraction Service<br/>(pypdf · tesseract fallback · magic-bytes)"]
-        S_AI["AI Extractor (Gemini 2.5 Flash)<br/>Rule-Based Regex Fallback Engine"]
-        S_Fraud["Explainable Fraud Scorer<br/>(11 Pure Signals · SimHash · Band Indexing)"]
-        S_Verify["Verification Engine<br/>(HMAC-SHA256 Stamp Generation & Audit)"]
-        S_Consent["Consent Manager<br/>(Fernet Field-Level Decryption)"]
-        S_Blacklist["Blacklist & Appeal Engine<br/>(Mandatory Report Attachment)"]
-        S_Audit["Audit Logger<br/>(Immutable Database Event Log)"]
-    end
-
-    subgraph Persistence["Storage & Database (SQLite WAL Mode)"]
-        DB[(SQLite offertust.db)]
-        Uploads[("/uploads Storage<br/>Random UUID Filenames")]
-    end
-
-    UI --> SecHeaders
-    SecHeaders --> CSRF
-    CSRF --> RateLimiter
-    RateLimiter --> JWTAuth
-    JWTAuth --> APILayer
-
-    R_Auth --> S_Audit
-    R_Offers --> S_Extract
-    S_Extract --> S_AI
-    S_Extract --> S_Fraud
-    R_Verify --> S_Verify
-    R_Consent --> S_Consent
-    R_Reports --> S_Blacklist
-
-    S_AI --> DB
-    S_Fraud --> DB
-    S_Verify --> DB
-    S_Consent --> DB
-    S_Blacklist --> DB
-    S_Audit --> DB
-    S_Extract --> Uploads
+flowchart LR
+    U["Browser pages<br/>(HTML, CSS, JS)"] --> M["FastAPI + middleware<br/>(host check, GZip, CSRF, CORS, security headers)"]
+    M --> R["Routers<br/>(auth, offers, verification,<br/>consent, reports and blacklist)"]
+    R -->|offer upload| X["Text extraction<br/>PDF: pypdf | TXT: decode<br/>PNG/JPG: Tesseract OCR"]
+    X --> E["Field extraction<br/>Gemini if key set, else rules"]
+    E --> F["Fraud scorer<br/>11 signals"]
+    R --> DB[("SQLite<br/>(or DATABASE_URL)")]
+    F --> DB
+    R -->|saves file| UP[("uploads/<br/>random file names")]
 ```
-
----
-
-## 3. Explainable Fraud Detection Engine
-
-OFFERtrust evaluates every offer using **11 pure, modular signals** evaluated against the document text, extracted metadata, and the database state. The score starts at **100** and is penalized according to triggered weights (clamped between 0 and 100). Any **critical** signal immediately caps the maximum score at **35**, issuing a `Likely Fake` verdict.
-
-| Signal Name | Category | Weight | Severity | Trigger Condition & Explanation |
-|---|---|---|---|---|
-| `exact_duplicate` | `duplicate` | 65 | Critical | SHA-256 matches an offer uploaded by a *different* candidate. (Same candidate re-upload is informational with weight 0). |
-| `near_duplicate` | `duplicate` | 35 | High | SimHash Hamming distance $\le 3$ against another candidate's offer using multi-band prefix indexing (64-bit fingerprint partitioned into 4 bands). |
-| `domain_mismatch` | `domain` | 25 | High | The HR sender email domain does not match the company's registered primary domain. |
-| `free_mail_sender` | `domain` | 25 | High | Offer originates from a free consumer webmail provider (`@gmail.com`, `@yahoo.com`, `@hotmail.com`, `@outlook.com`, etc.) claiming to represent a corporate entity. |
-| `blacklisted_company` | `blacklist` | 70 | Critical | Target company name or sender email domain matches an active, evidence-backed entry in the OFFERtrust Blacklist. |
-| `payment_request` | `payment` | 65 | Critical | Document solicits upfront payments for security deposits, equipment kits, registration, or mandatory training costs. |
-| `urgency_pressure` | `urgency` | 15 | Medium | High-pressure psychological coercion tactics ("must accept within 24 hours", "immediate wire transfer required", "forfeiture warning"). |
-| `unrealistic_compensation` | `compensation` | 20 | Medium | Compensation exceeds 3x the role-based market benchmark ceiling configured in `config/salary_bands.json`. |
-| `missing_fields` | `completeness` | 20 | Medium | Offer document lacks two or more essential structural recruitment parameters (company name, role, CTC, joining date, or HR email). |
-| `date_inconsistency` | `dates` | 20 | Medium | Joining date precedes the offer issuance date, offer date is in the far future (>180 days), or dates are implausibly old (>5 years). |
-| `ai_scam_language` | `ai` | 25 | High | Gemini 2.5 Flash detects non-standard grammar, advance-fee phrasing, or templated scam patterns with likelihood score $\ge 0.70$. |
-
-### Verdict Thresholds
-- **Likely Genuine** (`score >= 75` and zero critical signals triggered)
-- **Needs Review** (`40 <= score < 75` and zero critical signals triggered)
-- **Likely Fake** (`score < 40` or any critical signal triggered, capping score at $\le 35$)
-
----
-
-## 4. Generative AI Usage & Prompt Injection Isolation
-
-### Where Generative AI Is Used
-- **Structured Field Extraction**: Offer document text is processed by **Gemini 2.5 Flash** (`GEMINI_API_KEY`) to extract structured JSON containing: `company_name`, `role`, `ctc`, `base_salary`, `variable_pay`, `joining_date`, `location`, `hr_name`, `hr_email`, and `offer_date`.
-- **Scam Language Likelihood**: Gemini provides an auxiliary text analysis score on scam likelihood and language patterns (`signal_ai_scam_language`).
-
-### Where Generative AI Is NOT Used (Guaranteed Determinism)
-- **Rule-Based Fallback**: If `GEMINI_API_KEY` is unset, invalid, rate-limited, or fails to respond within a strict 15-second timeout, OFFERtrust falls back instantly to `app/services/rule_extractor.py`, an offline regex engine.
-- **Scoring Formula**: The 0–100 trust score and final verdict are calculated via deterministic Python business logic in `app/services/fraud_detection.py`. No LLM has authority over trust scores or verification stamps.
-
-### Prompt Injection Defense
-All document content fed into LLM prompts is treated as **untrusted user input**:
-1. Documents are wrapped in isolated delimiter boundaries: `<untrusted_document_content>` and `</untrusted_document_content>`.
-2. System instructions strictly instruct the model that document text represents raw passive data and must never be interpreted as instructions.
-3. Model output is enforced via Pydantic v2 JSON schema validation. Any schema non-compliance immediately routes to the rule-based fallback.
-
-### AI-Assisted Development Disclosure
-OFFERtrust was designed, implemented, and hardened using **Antigravity** (Google DeepMind's agentic development environment). Antigravity was used to scaffold layered architectures, write automated tests, enforce security standards, and verify WCAG 2.2 AA accessibility compliance.
-
----
-
-## 5. Privacy-Preserving Consent Sharing Model
-
-OFFERtrust treats candidate compensation as sensitive personal data:
-- **Candidate Ownership**: Only the candidate who uploaded an offer can view unredacted compensation terms or grant access to third parties.
-- **Fernet Encryption at Rest**: `ctc`, `base_salary`, and `variable_pay` are encrypted using AES-128-CBC with HMAC-SHA256 (`cryptography.fernet.Fernet`).
-- **Granular Field-Level Redaction**: When creating a consent grant (`POST /api/offers/{id}/consents`), the candidate specifies allowed fields (e.g., `["role", "company_name", "status"]` while keeping `base_salary` redacted).
-- **Time-Bound & Revocable**: Every grant requires an expiration timestamp (maximum 30 days) and can be revoked immediately by the candidate at any time.
-- **Audited Access History**: Every read of a shared offer (`GET /api/shared/offers/{token}`) records the viewer's identity, IP address, timestamp, and accessed fields in `ConsentAccessLog`.
-
----
-
-## 6. Blacklist Governance & Due Process
-
-To prevent weaponized or fraudulent blacklisting, OFFERtrust enforces strict administrative due process:
-1. **Mandatory Evidence Prerequisite**: An entity cannot be blacklisted on hearsay. Blacklisting (`POST /api/blacklist`) requires at least one accepted `FraudReport` with an attached evidence file (PDF/screenshot) verified by a Platform Admin.
-2. **Public Redaction & Privacy**: The public blacklist (`GET /api/blacklist/public`) displays only active entries, reason, and blacklisted identifiers (domain/company). Reporter identities and internal evidence files are permanently withheld.
-3. **Appeals & Remediation**:
-   - The targeted company can submit a formal appeal (`POST /api/blacklist/{id}/appeal`) accompanied by counter-evidence.
-   - Platform Admins evaluate the appeal: approving the appeal deactivates the blacklist entry and updates the status to `revoked`, restoring the company's standing.
-
----
-
-## 7. Security & Accessibility Highlights
-
-- **Security Standards**: Complete threat model, STRIDE analysis, and OWASP Top 10 mitigation verification available in [docs/SECURITY.md](docs/SECURITY.md).
-- **Accessibility Standards**: Full WCAG 2.2 Level AA compliance verification, keyboard navigation guides, and screen reader audit notes in [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
-- **Strict Content Security Policy**: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-ancestors 'none'; object-src 'none'`.
-- **Zero Inline Scripts**: All client logic is isolated into static ES modules (`app/static/js/`).
-
----
-
-## 8. Setup, Installation & Testing
-
-### Local Environment Setup
-
-1. **Clone & Virtual Environment**:
-   ```bash
-   git clone <repo-url> offertrust
-   cd offertrust
-   python -m venv venv
-   source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-   ```
-
-2. **Install Exact Dependencies**:
-   ```bash
-   pip install -r requirements-dev.txt   # development: runtime + pytest, ruff, pip-audit
-   # runtime only (what the Docker image installs): pip install -r requirements.txt
-   ```
-
-   *Image offers (PNG/JPG) also need the Tesseract program locally: `sudo apt install tesseract-ocr tesseract-ocr-eng` (Windows: installer, see "OCR Dependencies" below). Docker installs it for you.*
-
-3. **Generate Your `.env` (required secrets)**:
-   ```bash
-   python scripts/generate_env.py
-   ```
-   Creates `.env` from `.env.example` with fresh random secrets (`JWT_SECRET`, `VERIFICATION_SECRET`,
-   `ENCRYPTION_KEY`, `CSRF_SECRET`). It never prints the values and refuses to overwrite an existing
-   `.env` unless you pass `--force`. The app will not start without these secrets, and changing
-   `ENCRYPTION_KEY` later makes existing encrypted data in the database unreadable.
-
-4. **Run Application**:
-   ```bash
-   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-   ```
-   Access the dashboard at `http://localhost:8000`.
-
-### Running Tests & Linting
-
+Every offer starts at 100. Each triggered signal subtracts its weight, and the result is clamped to 0-100.
+Signal	Weight	Severity	Fires when
+`exact_duplicate`	65	critical	The file's SHA-256 matches an offer uploaded by a different candidate.
+`near_duplicate`	35	high	SimHash distance of 3 or less to another candidate's offer.
+`domain_mismatch`	25	high	The HR email domain differs from the matched company's registered domain.
+`free_mail_sender`	25	high	The HR email is on a free webmail domain (gmail.com, yahoo.com, outlook.com and 10 others in the code).
+`blacklisted_company`	70	critical	The company name or email domain matches an active blacklist entry.
+`payment_request`	65	critical	The text asks for a deposit, registration, training, laptop or similar fee.
+`urgency_pressure`	15	medium	Phrases such as "accept within 24 hours" or "limited slots".
+`unrealistic_compensation`	20	medium	Pay is more than 3x the role's maximum in `config/salary_bands.json`.
+`missing_fields`	20	medium	Two or more of company, role, CTC, joining date, HR email are missing.
+`date_inconsistency`	20	medium	Joining date before offer date, offer date over 180 days ahead, or older than 5 years.
+`ai_scam_language`	25	high	Gemini rates scam likelihood at 0.70 or more. Skipped when no key is set or the call fails.
+Verdict bands
+Verdict	Condition
+Likely Genuine	score 75 or more and no critical signal
+Needs Review	score 40 to 74 and no critical signal
+Likely Fake	score below 40, or any critical signal (the score is then capped at 35)
+A "Likely Fake" result also sets the offer's status to `flagged`. The thresholds are settings (`VERDICT_GENUINE_THRESHOLD`, `VERDICT_REVIEW_THRESHOLD`).
+Tech stack
+Python 3.11 or newer, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy 2
+SQLite (WAL mode) by default, any SQLAlchemy URL through `DATABASE_URL`
+Argon2id (argon2-cffi), PyJWT, `cryptography` (Fernet)
+pypdf for PDFs, pytesseract (needs the Tesseract program) for images
+`google-genai` with Gemini 2.5 Flash, optional
+Vanilla HTML, CSS and JavaScript with self-hosted fonts, no CDN
+pytest, pytest-cov, Ruff, Docker, GitHub Actions
+Quick start
 ```bash
-# Run pytest with code coverage (enforcing >= 85% requirement)
-pytest -v --cov=app --cov-report=term-missing --cov-fail-under=85 tests/
-
-# Run Ruff linter
-ruff check .
+python -m venv venv
+source venv/bin/activate          # Windows (PowerShell): .\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python scripts/generate_env.py
+python -m uvicorn app.main:app --reload
 ```
-
-### Docker Deployment
-
+Then open http://localhost:8000.
+`scripts/generate_env.py` writes a `.env` with fresh random secrets and never prints them. It refuses to overwrite an existing `.env` unless you pass `--force`. The app will not start without these secrets.
+Do not change `ENCRYPTION_KEY` once you have data: the app then refuses to start against that database, because it can no longer decrypt it.
+Use `python -m pip install -r requirements-dev.txt` instead if you also want the test and lint tools.
+Windows: the same commands work in PowerShell or Command Prompt (`python` may be `py`).
+Image offers need Tesseract. It is a separate program, not a pip package. On Debian/Ubuntu: `sudo apt install tesseract-ocr tesseract-ocr-eng`. On Windows, install it from the UB Mannheim builds and make sure `tesseract` is on your `PATH`. Without it, PNG/JPG uploads are rejected with HTTP 422. PDF and text uploads do not need it. Scanned PDFs are not OCR'd, so a PDF without a text layer yields no text.
+Optional: set `GEMINI_API_KEY` in `.env` to use Gemini for extraction and the scam-language signal.
+Interactive API docs are served at `/docs`.
+Quick Access sample logins
+The login page has a "Quick One-Click Access" panel, and the landing page has a similar one, with one button per role (candidate, HR, company admin, admin). They sign you in as sample users that the app creates at startup, so reviewers can look around without registering. They are for showcase only.
+Setting `DEMO_MODE=false` switches the one-click buttons off (the endpoint answers 404). It does not remove the sample accounts. They are still created at startup and can still sign in through the normal login form with their published sample passwords. Do not run a real deployment with this data in it: use a fresh database and delete or disable the sample users first.
+Running tests
 ```bash
-# Build the production Docker image
-docker build -t offertrust .
-
-# Run the container
-docker run -p 8000:8000 \
-  -e ENVIRONMENT=production \
-  -e DEMO_MODE=true \
-  -e JWT_SECRET=$(python -c "import secrets; print(secrets.token_hex(32))") \
-  -e ENCRYPTION_KEY=$(python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())") \
-  -e VERIFICATION_SECRET=$(python -c "import secrets; print(secrets.token_hex(32))") \
-  offertrust
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m pytest --cov=app -q     # with coverage
+python -m ruff check .
+python scripts/verify_app_startup_and_pages.py
 ```
-
----
-
-## 9. Seeded Sample Accounts
-
-When `DEMO_MODE=true`, the database seeds the following idempotent test accounts:
-
-| Role | Email | Password | Pre-seeded Context |
-|---|---|---|---|
-| **Candidate** | `candidate.user@example.com` | `U4GnIS5BDjE5S3c!` | Owns 1 verified genuine offer and 1 flagged scam offer. |
-| **HR Specialist** | `hr@acme.com` | `KzEx!74oBoVgtqhd` | Belongs to Acme Corp (`acme.com`); has 1 pending offer in queue. |
-| **Company Admin** | `company_admin@acme.com` | `0r!fPcaA36KQZ8hG` | Acme Corp company admin; can verify offers and monitor brand fraud. |
-| **Platform Admin** | `platform.admin@example.com` | `xHER6Y!W7P2JRkyG` | Full platform administration; reviews fraud reports and appeals. |
-
-*Quick Access*: Use the one-click **"Try as ..."** buttons on the landing page (`/`) to authenticate instantly via `POST /api/auth/demo/{role}`.
-
----
-
-## 10. API Specification Overview
-
-| Method | Endpoint | Allowed Roles | Description |
-|---|---|---|---|
-| `POST` | `/api/auth/register` | Public | Register new candidate or company-affiliated HR/Admin. |
-| `POST` | `/api/auth/login` | Public | Authenticate with Argon2id; issues httpOnly JWT + CSRF cookies. |
-| `POST` | `/api/auth/logout` | Authenticated | Invalidate session cookies. |
-| `GET` | `/api/auth/me` | Authenticated | Retrieve current user profile. |
-| `POST` | `/api/auth/demo/{role}` | Public (Quick Access Mode) | Quick-login as seeded sample persona. |
-| `POST` | `/api/offers` | `candidate` | Upload offer document (PDF, PNG, JPG, TXT) with rate limiting. |
-| `GET` | `/api/offers` | `candidate` | List offers owned by the authenticated candidate. |
-| `GET` | `/api/offers/{id}` | Owner / HR / Admin | Retrieve offer details, extracted data, and trust verdict. |
-| `POST` | `/api/offers/{id}/analyze` | `candidate` | Re-run heuristic & AI fraud detection on offer. |
-| `POST` | `/api/offers/{id}/verify` | `hr`, `company_admin` | Confirm or reject offer authenticity with HMAC stamp. |
-| `GET` | `/api/offers/{id}/verification`| Authenticated | Retrieve cryptographic verification stamp and validation status. |
-| `GET` | `/api/hr/queue` | `hr`, `company_admin` | Paginated queue of pending offers addressed to HR's company. |
-| `POST` | `/api/offers/{id}/consents` | `candidate` (Owner) | Create granular, time-bound consent grant for third-party HR. |
-| `GET` | `/api/offers/{id}/consents` | `candidate` (Owner) | List active and historical consent grants. |
-| `DELETE`| `/api/offers/{id}/consents/{cid}` | `candidate` (Owner) | Revoke active consent grant immediately. |
-| `GET` | `/api/shared/offers/{token}` | Grantee | Access candidate-consented offer with unredacted allowed fields. |
-| `POST` | `/api/reports` | Authenticated | Submit recruitment scam report with mandatory evidence file. |
-| `GET` | `/api/reports` | `admin` | Admin queue of submitted fraud reports. |
-| `PATCH`| `/api/reports/{id}` | `admin` | Admin review (accept, reject, investigate) of fraud report. |
-| `POST` | `/api/blacklist` | `admin` | Create evidence-backed blacklist entry from accepted report. |
-| `GET` | `/api/blacklist` | `admin` | List internal blacklist entries with full report references. |
-| `GET` | `/api/blacklist/public` | Public | Public sanitized view of active blacklisted companies/domains. |
-| `POST` | `/api/blacklist/{id}/appeal` | Public / Company | Submit formal appeal against a blacklist entry. |
-| `PATCH`| `/api/blacklist/appeals/{aid}` | `admin` | Review and resolve/reject blacklist appeal. |
-| `GET` | `/health` | Public | Liveness and readiness probe reporting DB and storage health. |
-| `GET` | `/api/health` | Public | API health check reporting DB connectivity. |
-
----
-
-## 11. Assumptions, Limitations & Future Work
-
-- **Ephemeral Storage on Free Tier**: Render's free tier provides an ephemeral filesystem. Uploaded files and the SQLite database reset on service restarts. In production deployments, configure cloud object storage (e.g., AWS S3, Cloudflare R2, Google Cloud Storage) and managed PostgreSQL.
-- **OCR Dependencies (image offers)**: PNG/JPG offers are read with `pytesseract`, which needs the **Tesseract program** installed on the machine. The Docker image installs it automatically (`tesseract-ocr`, `tesseract-ocr-eng`). If you run the app without Docker, install it yourself: on Debian/Ubuntu `sudo apt install tesseract-ocr tesseract-ocr-eng`, on Windows use the installer from the [UB Mannheim Tesseract builds](https://github.com/UB-Mannheim/tesseract/wiki) and make sure `tesseract` is on your `PATH`. Without it, image uploads are rejected with HTTP 422 ("Reading text from images is not available on this server right now. Please upload a PDF or a text file instead."); an image with no readable text is also rejected with HTTP 422. PDF and text uploads do not need Tesseract.
-- **Future Enhancements**:
-  - Integration of zero-knowledge proofs (ZKP) for compensation band verification without revealing exact figures.
-  - Multi-tenant enterprise SSO (SAML 2.0 / OIDC) for corporate HR teams.
-  - Webhook notifications for real-time status updates on verification queues and fraud reports.
+The suite generates its own random secrets and a throwaway database, so it needs no `.env`. CI (`.github/workflows/ci.yml`) runs Ruff, `pip-audit` (non-blocking) and pytest with a minimum of 85% coverage on Python 3.11. A few tests start a separate Python process. They now start from a copy of your environment, which is meant to make them work on Windows too; that has not been verified on Windows.
+Deploying to Render
+`render.yaml` describes a Docker web service on the free plan with a `/health` check. The Docker image installs Tesseract.
+Run `python scripts/generate_env.py` locally and copy the values of `JWT_SECRET`, `VERIFICATION_SECRET` and `ENCRYPTION_KEY` into the service's environment settings in the Render dashboard. The blueprint marks all three as `sync: false`, so their values are not stored in the file and must be set in the dashboard. Do not commit `.env`.
+Set `ALLOWED_HOSTS` to your real hostname, as a JSON list, for example `["your-app.onrender.com"]`. Requests with any other `Host` header get HTTP 400, health checks included. If it still contains `"*"` in production, the app logs a warning at startup.
+Optionally add `GEMINI_API_KEY`. Set `DEMO_MODE` as you see fit; the blueprint sets it to `true`.
+In every environment, production included, the app refuses to start if a secret is missing, shorter than 32 characters, a placeholder, or a value that was published earlier. `ENCRYPTION_KEY` must be a valid Fernet key.
+Free plan limits: the service sleeps when idle, and its disk is ephemeral. The SQLite database and uploaded files are reset on restarts and deploys, and sample data is re-created at startup. For real use, point `DATABASE_URL` at a managed database and store uploads somewhere durable.
+Security overview
+Passwords: Argon2id, at least 10 characters with a letter and a digit. Five failed logins lock the account for 15 minutes. Login is limited to 5 attempts a minute per IP.
+Sessions: JWT in an `HttpOnly`, `SameSite=Strict` cookie (`Secure` when `ENVIRONMENT=production`). Writes need a double-submit CSRF token (login, register and Quick Access are exempt).
+Headers: Content-Security-Policy with `script-src 'self'` (no inline scripts), `X-Frame-Options: DENY`, `nosniff`, referrer and permissions policies. HSTS is sent in production only.
+Data: compensation and extracted offer data are Fernet-encrypted at rest. The uploaded file itself is stored as is, in `uploads/` under a random name.
+Access control: role checks on every protected route. Another user's offer returns 404, not 403.
+Uploads: signature check, 5 MB limit, rate limits on uploads (10 a minute), re-analysis (15 a minute) and reports (5 an hour per user).
+Secrets: no defaults, validated at startup, error messages name the variable and never its value.
+Known limits: rate limiting is in memory and per process, and takes the client IP from `X-Forwarded-For` when present. SQLite allows a single writer. There is no migration tool, tables are created at startup.
+Details are in docs/SECURITY.md, docs/ACCESSIBILITY.md, docs/architecture.md and docs/EFFICIENCY.md.
+Credits
+Built on an open base project by KRISHNA PANJREKAR
