@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Recruitment Fraud — OFFERtrust</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">OFFERtrust</span>
+      </a>
+      <nav id="main-nav" class="site-nav" aria-label="Main Navigation">
+        <!-- Populated dynamically by auth.js -->
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main" style="max-width: 44rem;">
+    <div class="card rise">
+      <p class="eyebrow">Evidence submission</p>
+      <h1>Report Recruitment Fraud &amp; Scams</h1>
+      <p class="lead">Help protect the community by reporting fake appointment letters, advance fee solicitations, and impersonation attempts.</p>
+
+      <div id="report-error-summary" class="alert-summary" role="alert" aria-atomic="true"></div>
+      <div id="report-success-box" class="card status-banner-success" style="display: none;" role="status"></div>
+
+      <form id="fraud-report-form" novalidate>
+        <!-- Target Type Selection -->
+        <fieldset>
+          <legend>Fraud Target Type</legend>
+          <div class="radio-group">
+            <label class="choice-item">
+              <input type="radio" name="target_type" value="offer" checked>
+              <span>Specific Offer Letter ID (Uploaded Document)</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="target_type" value="company">
+              <span>Recruitment Agency / Company Profile ID</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="target-id" class="form-label">
+            Target Identification Number
+            <span class="required-indicator" aria-hidden="true">*</span>
+            <span class="sr-only">(required)</span>
+          </label>
+          <input
+            type="number"
+            id="target-id"
+            name="target_id"
+            class="form-control"
+            required
+            placeholder="e.g. 104"
+            aria-describedby="target-id-hint"
+          >
+          <span id="target-id-hint" class="form-hint">The numerical ID of the offer or company record within the OFFERtrust database.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="report-reason" class="form-label">
+            Fraud Category / Reason
+            <span class="required-indicator" aria-hidden="true">*</span>
+            <span class="sr-only">(required)</span>
+          </label>
+          <input
+            type="text"
+            id="report-reason"
+            name="reason"
+            class="form-control"
+            required
+            placeholder="e.g. Laptop security deposit demand of INR 20,000"
+            aria-describedby="reason-hint"
+          >
+          <span id="reason-hint" class="form-hint">Brief summary of the fraudulent activity or violation.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="report-description" class="form-label">
+            Factual Description &amp; Incident Circumstances
+            <span class="required-indicator" aria-hidden="true">*</span>
+            <span class="sr-only">(required)</span>
+          </label>
+          <textarea
+            id="report-description"
+            name="description"
+            class="form-textarea"
+            required
+            minlength="20"
+            maxlength="2000"
+            placeholder="Provide chronological details: dates, communication channels (email/WhatsApp/Telegram), requested payment amounts, and bank account details if provided..."
+            aria-describedby="desc-hint char-count"
+          ></textarea>
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); font-size: var(--font-size-sm);">
+            <span id="desc-hint" class="form-hint">Must be between 20 and 2000 characters.</span>
+            <span id="char-count" class="form-hint" aria-live="polite">0 / 2000 characters (minimum 20)</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="evidence-file-input" class="form-label">
+            Documentary Evidence (Optional, highly recommended)
+          </label>
+          <input
+            type="file"
+            id="evidence-file-input"
+            name="evidence_file"
+            class="form-control"
+            accept=".pdf,.png,.jpg,.jpeg,.txt"
+            aria-describedby="evidence-hint"
+          >
+          <span id="evidence-hint" class="form-hint">
+            Upload email exports, payment slips, or offer attachments (PDF, PNG, JPG, TXT, max 5 MB). Verified evidence allows platform administrators to back public blacklist listings.
+          </span>
+        </div>
+
+        <div style="margin-top: var(--space-6);">
+          <button type="submit" id="report-submit-btn" class="btn btn-primary" style="width: 100%;">
+            Submit Fraud Report
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span class="brand-wordmark">OFFERtrust</span>
+      <p>&copy; 2026 OFFERtrust. Reports are reviewed by administrators and rate-limited to 5 per hour per user.</p>
+    </div>
+  </footer>
+
+  <div id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/report_page.js" defer></script>
+</body>
+</html>

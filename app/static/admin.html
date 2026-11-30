@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Administration — OFFERtrust</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">OFFERtrust</span>
+      </a>
+      <nav id="main-nav" class="site-nav" aria-label="Main Navigation">
+        <!-- Populated dynamically by auth.js -->
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">Platform governance</p>
+        <h1>Platform Administration Portal</h1>
+        <p class="lead">Adjudicate candidate fraud reports, review documentary evidence, and manage the evidence-backed blacklist.</p>
+      </div>
+    </div>
+
+    <!-- Fraud Reports Adjudication Section -->
+    <section class="card" aria-labelledby="reports-heading">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+        <h2 id="reports-heading" style="font-size: var(--font-size-xl); margin: 0;">Fraud Reports Queue</h2>
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2);">
+          <label for="report-status-filter" class="form-label" style="margin-bottom: 0;">Filter Status:</label>
+          <select id="report-status-filter" class="form-select" style="display: inline-block; width: auto; min-width: 12rem;">
+            <option value="">All Statuses</option>
+            <option value="submitted" selected>Submitted (Pending Review)</option>
+            <option value="accepted">Accepted</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="reports-empty-state" class="text-muted" style="display: none; padding: var(--space-6); text-align: center;">
+        <p>No fraud reports found matching the selected filter.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <caption>Submitted Fraud Reports &amp; Documentary Evidence</caption>
+          <thead>
+            <tr>
+              <th scope="col">Report ID</th>
+              <th scope="col">Target</th>
+              <th scope="col">Reason</th>
+              <th scope="col">Status</th>
+              <th scope="col">Evidence</th>
+              <th scope="col">Date Submitted</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="reports-table-body">
+            <!-- Populated dynamically by admin_page.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Evidence-Backed Blacklist Creation Section -->
+    <section class="card" aria-labelledby="blacklist-create-heading">
+      <h2 id="blacklist-create-heading" style="font-size: var(--font-size-xl);">Create Evidence-Backed Blacklist Entry</h2>
+      <p class="text-muted">
+        <strong>Legal &amp; Policy Safeguard:</strong> The OFFERtrust platform strictly prohibits adding any entity or domain to the public blacklist without linking at least one verified documentary evidence report accepted by platform administrators.
+      </p>
+
+      <div id="blacklist-error-summary" class="alert-summary" role="alert" aria-atomic="true"></div>
+
+      <form id="blacklist-create-form" novalidate>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="entity-type" class="form-label">
+              Entity Classification
+              <span class="required-indicator" aria-hidden="true">*</span>
+              <span class="sr-only">(required)</span>
+            </label>
+            <select id="entity-type" name="entity_type" class="form-select" required>
+              <option value="organization">Organization / Company</option>
+              <option value="recruiter">Recruiter / Individual Impersonator</option>
+              <option value="domain">Domain Name (Phishing / Forged)</option>
+              <option value="email">Email Address</option>
+              <option value="phone">Phone / WhatsApp Number</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="entity-identifier" class="form-label">
+              Entity Identifier
+              <span class="required-indicator" aria-hidden="true">*</span>
+              <span class="sr-only">(required)</span>
+            </label>
+            <input
+              type="text"
+              id="entity-identifier"
+              class="form-control"
+              placeholder="e.g. scam-google-careers.com or Fake Corp Ltd."
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="blacklist-reason" class="form-label">
+            Grounds for Blacklisting
+            <span class="required-indicator" aria-hidden="true">*</span>
+            <span class="sr-only">(required)</span>
+          </label>
+          <input
+            type="text"
+            id="blacklist-reason"
+            class="form-control"
+            placeholder="e.g. Advance fee fraud soliciting INR 15,000 security deposit"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="blacklist-evidence-summary" class="form-label">
+            Public Evidence Summary
+          </label>
+          <input
+            type="text"
+            id="blacklist-evidence-summary"
+            class="form-control"
+            placeholder="e.g. Supported by verified banking wire instructions and candidate screenshots."
+          >
+        </div>
+
+        <!-- Accepted Evidence Reports Selector -->
+        <fieldset>
+          <legend>Link Accepted Evidence Reports (Required)</legend>
+          <p class="form-hint" style="margin-bottom: var(--space-3);">Select the documentary evidence backing this blacklist decision:</p>
+          <div id="evidence-reports-selector">
+            <!-- Populated dynamically by admin_page.js -->
+          </div>
+        </fieldset>
+
+        <button type="submit" id="create-blacklist-btn" class="btn btn-primary" style="margin-top: var(--space-4);">
+          Publish to Blacklist
+        </button>
+      </form>
+    </section>
+
+    <!-- Due Process Appeals Section -->
+    <section class="card" aria-labelledby="appeals-heading">
+      <h2 id="appeals-heading" style="font-size: var(--font-size-xl);">Contested Entries &amp; Due Process Appeals</h2>
+      <div id="appeals-container">
+        <!-- Populated dynamically by admin_page.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Out Report Review Modal -->
+  <div id="panel-overlay" class="panel-overlay" aria-hidden="true"></div>
+
+  <aside
+    id="review-report-panel"
+    class="detail-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="review-report-title"
+    aria-hidden="true"
+  >
+    <div class="panel-header">
+      <h2 id="review-report-title" style="font-size: var(--font-size-lg); margin: 0;">Adjudicate Fraud Report</h2>
+      <button type="button" id="review-report-close" class="panel-close-btn" aria-label="Close review panel">&times;</button>
+    </div>
+
+    <div id="review-report-body">
+      <div id="report-review-details">
+        <!-- Populated dynamically -->
+      </div>
+
+      <form id="report-review-form" style="margin-top: var(--space-6);" novalidate>
+        <div id="review-error-summary" class="alert-summary" role="alert" aria-atomic="true"></div>
+
+        <fieldset>
+          <legend>Administrative Decision</legend>
+          <div class="radio-group">
+            <label class="choice-item">
+              <input type="radio" name="report_decision" value="accepted" required>
+              <span><strong>Accept Report:</strong> Findings and documentary evidence are verified. Eligible to back blacklist entries.</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="report_decision" value="rejected">
+              <span><strong>Reject Report:</strong> Inconclusive evidence, bad faith reporting, or unsubstantiated claim.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="report-admin-note" class="form-label">Administrative Adjudication Notes</label>
+          <textarea
+            id="report-admin-note"
+            class="form-textarea"
+            placeholder="e.g. Verified payment request email against corporate domain whois."
+          ></textarea>
+        </div>
+
+        <button type="submit" id="submit-review-btn" class="btn btn-primary" style="width: 100%;">
+          Submit Adjudication
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span class="brand-wordmark">OFFERtrust</span>
+      <p>&copy; 2026 OFFERtrust. Administrative actions are logged to immutable append-only audit trails.</p>
+    </div>
+  </footer>
+
+  <div id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/admin_page.js" defer></script>
+</body>
+</html>
