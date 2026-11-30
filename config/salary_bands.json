@@ -1,0 +1,17 @@
+{
+  "software engineer": {"min": 80000, "max": 200000, "currency": "USD"},
+  "senior backend engineer": {"min": 120000, "max": 230000, "currency": "USD"},
+  "backend engineer": {"min": 90000, "max": 200000, "currency": "USD"},
+  "frontend engineer": {"min": 85000, "max": 190000, "currency": "USD"},
+  "full stack engineer": {"min": 90000, "max": 210000, "currency": "USD"},
+  "cloud architect": {"min": 140000, "max": 260000, "currency": "USD"},
+  "devops engineer": {"min": 100000, "max": 220000, "currency": "USD"},
+  "data scientist": {"min": 100000, "max": 220000, "currency": "USD"},
+  "data entry": {"min": 25000, "max": 50000, "currency": "USD"},
+  "data entry specialist": {"min": 25000, "max": 50000, "currency": "USD"},
+  "administrative assistant": {"min": 35000, "max": 65000, "currency": "USD"},
+  "product manager": {"min": 110000, "max": 230000, "currency": "USD"},
+  "recruiter": {"min": 50000, "max": 110000, "currency": "USD"},
+  "intern": {"min": 20000, "max": 50000, "currency": "USD"},
+  "default": {"min": 40000, "max": 200000, "currency": "USD"}
+}
