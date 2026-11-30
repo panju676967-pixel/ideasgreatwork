@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offers Shared With Me — OFFERtrust</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">OFFERtrust</span>
+      </a>
+      <nav id="main-nav" class="site-nav" aria-label="Main Navigation">
+        <!-- Populated dynamically by auth.js -->
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    <div class="page-header">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Consent-Gated Access</p>
+        <h1>Shared Offers</h1>
+        <p class="lead">Inspect verified role and compensation disclosures authorized for your account under time-bound consent.</p>
+      </div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Shared disclosure summary">
+      <div class="kpi-card">
+        <span class="kpi-icon tone-blue" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
+        <div class="kpi-meta">
+          <div class="kpi-label">Active Authorizations</div>
+          <div class="kpi-value" id="shared-kpi-count">0</div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-icon tone-emerald" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <div class="kpi-meta">
+          <div class="kpi-label">Encryption Enforcement</div>
+          <div class="kpi-value" style="font-size: 1.15rem;">Fernet Field-Scoped</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="shared-heading" style="margin-bottom: 0;">
+      <div class="section-header-row">
+        <h2 id="shared-heading" style="margin-bottom: 0;">Active Disclosures</h2>
+      </div>
+
+      <div id="shared-empty-state" class="empty-state text-muted" style="display: none;">
+        <p>No verified offers have been shared with your email account yet.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <caption>Active Candidate Disclosures (Consent-Authorized)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Offer ID</th>
+              <th scope="col">Disclosed Fields</th>
+              <th scope="col">Expires</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="shared-table-body">
+            <!-- Populated dynamically by shared_page.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Out Decrypted Details Drawer -->
+  <div id="panel-overlay" class="panel-overlay" aria-hidden="true"></div>
+
+  <aside
+    id="shared-detail-panel"
+    class="detail-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shared-detail-title"
+    aria-hidden="true"
+  >
+    <div class="panel-header">
+      <h2 id="shared-detail-title" style="font-size: var(--font-size-lg); margin: 0;">Authorized Disclosure</h2>
+      <button type="button" id="shared-panel-close" class="panel-close-btn" aria-label="Close details panel">&times;</button>
+    </div>
+
+    <div id="shared-detail-content">
+      <!-- Populated dynamically by shared_page.js -->
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span class="brand-wordmark">OFFERtrust</span>
+      <p>&copy; 2026 OFFERtrust. Cryptographic consent enforcement prevents unauthorized disclosure.</p>
+    </div>
+  </footer>
+
+  <div id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/shared_page.js" defer></script>
+</body>
+</html>

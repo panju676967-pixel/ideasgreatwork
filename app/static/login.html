@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — OFFERtrust</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">OFFERtrust</span>
+      </a>
+      <nav id="main-nav" class="site-nav" aria-label="Main Navigation">
+        <!-- Populated dynamically by auth.js -->
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main auth-main">
+    <div class="auth-split rise">
+      <aside class="auth-aside" aria-label="Platform security highlights">
+        <div>
+          <p class="hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Verified Hiring</p>
+          <h2>Sign in to your verification workspace.</h2>
+          <ul class="auth-aside-list">
+            <li>
+              <span class="auth-aside-check" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span>Inspect offer anomalies &amp; detect tampered recruitment letters</span>
+            </li>
+            <li>
+              <span class="auth-aside-check" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span>Issue cryptographic HR verification stamps with audit trails</span>
+            </li>
+            <li>
+              <span class="auth-aside-check" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span>Share verified compensation only with explicit, revocable consent</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="auth-aside-badge-card">
+          <strong>Session Protection:</strong> Protected by HttpOnly cookies, CSRF double-submit tokens, and Argon2 credential hashing.
+        </div>
+      </aside>
+
+      <div class="auth-card-wrap">
+        <div class="card">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Account Access</p>
+          <h1>Sign In</h1>
+          <p class="lead" style="margin-bottom: var(--space-4);">Enter your credentials to access your role workspace.</p>
+
+          <div id="login-error-summary" class="alert-summary" role="alert" aria-atomic="true"></div>
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="email" class="form-label">
+                Email Address
+                <span class="required-indicator" aria-hidden="true">*</span>
+                <span class="sr-only">(required)</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                required
+                autocomplete="email"
+                placeholder="name@company.com"
+                aria-describedby="email-hint"
+              >
+              <span id="email-hint" class="form-hint">Use your registered personal or corporate email address.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">
+                Password
+                <span class="required-indicator" aria-hidden="true">*</span>
+                <span class="sr-only">(required)</span>
+              </label>
+              <div class="input-with-action">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-control"
+                  required
+                  autocomplete="current-password"
+                  aria-describedby="password-hint"
+                >
+                <button
+                  type="button"
+                  id="toggle-login-password"
+                  class="input-inline-btn"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >Show</button>
+              </div>
+              <span id="password-hint" class="form-hint">Minimum 10 characters including letters and numbers.</span>
+            </div>
+
+            <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%; margin-top: var(--space-2);">
+              Sign In
+            </button>
+          </form>
+
+          <div class="auth-footer-link">
+            <p>
+              New to OFFERtrust?
+              <a href="/register.html">Create an account</a>
+            </p>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="quick-demo-heading" style="margin-bottom: 0;">
+          <h2 id="quick-demo-heading" style="font-size: var(--font-size-md); margin-bottom: var(--space-2);">One-Click Sample Access</h2>
+          <p class="form-hint" style="margin-top: 0; margin-bottom: var(--space-3);">Jump directly into a pre-seeded persona without typing credentials:</p>
+          <div class="demo-buttons" style="margin-top: 0;">
+            <button type="button" class="btn btn-outline btn-sm" data-demo-role="candidate" style="flex: 1;">Candidate</button>
+            <button type="button" class="btn btn-outline btn-sm" data-demo-role="hr" style="flex: 1;">HR</button>
+            <button type="button" class="btn btn-outline btn-sm" data-demo-role="company_admin" style="flex: 1;">Company Admin</button>
+            <button type="button" class="btn btn-outline btn-sm" data-demo-role="admin" style="flex: 1;">Admin</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span class="brand-wordmark">OFFERtrust</span>
+      <p>&copy; 2026 OFFERtrust. Argon2 authentication &amp; rate-limited access controls.</p>
+    </div>
+  </footer>
+
+  <div id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/login_page.js" defer></script>
+</body>
+</html>

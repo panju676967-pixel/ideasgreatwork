@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Recruitment Fraud — OFFERtrust</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">OFFERtrust</span>
+      </a>
+      <nav id="main-nav" class="site-nav" aria-label="Main Navigation">
+        <!-- Populated dynamically by auth.js -->
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main narrow-main">
+    <div class="page-header">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Evidence Submission</p>
+        <h1>Report Recruitment Fraud</h1>
+        <p class="lead">Submit structured incident details and documentary proof to flag forged offers, advance-fee scams, or domain impersonation.</p>
+      </div>
+      <div class="page-header-actions">
+        <a href="/blacklist.html" class="btn btn-outline btn-sm">View Blacklist</a>
+      </div>
+    </div>
+
+    <div class="workspace-split">
+      <div class="card rise" style="margin-bottom: 0;">
+        <div id="report-error-summary" class="alert-summary" role="alert" aria-atomic="true"></div>
+        <div id="report-success-box" class="card status-banner-success" style="display: none;" role="status"></div>
+
+        <form id="fraud-report-form" novalidate>
+          <fieldset>
+            <legend>Target Type</legend>
+            <div class="radio-group">
+              <label class="choice-item">
+                <input type="radio" name="target_type" value="offer" checked>
+                <span><strong>Offer Letter ID</strong> — Specific uploaded document</span>
+              </label>
+              <label class="choice-item">
+                <input type="radio" name="target_type" value="company">
+                <span><strong>Company Profile ID</strong> — Recruitment agency or organization</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="grid-2" style="margin-bottom: 0;">
+            <div class="form-group">
+              <label for="target-id" class="form-label">
+                Target ID
+                <span class="required-indicator" aria-hidden="true">*</span>
+                <span class="sr-only">(required)</span>
+              </label>
+              <input
+                type="number"
+                id="target-id"
+                name="target_id"
+                class="form-control"
+                required
+                placeholder="e.g. 104"
+                aria-describedby="target-id-hint"
+              >
+              <span id="target-id-hint" class="form-hint">Numeric ID of the offer or company record.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="report-reason" class="form-label">
+                Fraud Reason
+                <span class="required-indicator" aria-hidden="true">*</span>
+                <span class="sr-only">(required)</span>
+              </label>
+              <input
+                type="text"
+                id="report-reason"
+                name="reason"
+                class="form-control"
+                required
+                placeholder="e.g. Security deposit demand"
+                aria-describedby="reason-hint"
+              >
+              <span id="reason-hint" class="form-hint">Short headline describing the violation.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="report-description" class="form-label">
+              Incident Narrative
+              <span class="required-indicator" aria-hidden="true">*</span>
+              <span class="sr-only">(required)</span>
+            </label>
+            <textarea
+              id="report-description"
+              name="description"
+              class="form-textarea"
+              required
+              minlength="20"
+              maxlength="2000"
+              placeholder="Include dates, communication channels (email/WhatsApp/Telegram), requested payment amounts, and bank or UPI details if provided..."
+              aria-describedby="desc-hint char-count"
+            ></textarea>
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); font-size: var(--font-size-sm);">
+              <span id="desc-hint" class="form-hint">20 to 2000 characters required.</span>
+              <span id="char-count" class="form-hint tabular-nums" aria-live="polite">0 / 2000 characters (minimum 20)</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="evidence-file-input" class="form-label">
+              Documentary Evidence (Recommended)
+            </label>
+            <input
+              type="file"
+              id="evidence-file-input"
+              name="evidence_file"
+              class="form-control"
+              accept=".pdf,.png,.jpg,.jpeg,.txt"
+              aria-describedby="evidence-hint"
+            >
+            <span id="evidence-hint" class="form-hint">
+              PDF, PNG, JPG, or TXT up to 5 MB. Verified evidence enables administrators to publish blacklist entries.
+            </span>
+          </div>
+
+          <button type="submit" id="report-submit-btn" class="btn btn-primary" style="width: 100%; margin-top: var(--space-2);">
+            Submit Report
+          </button>
+        </form>
+      </div>
+
+      <aside class="workspace-split-aside" aria-label="Evidence guidelines">
+        <div class="card" style="background: linear-gradient(155deg, rgba(255,240,220,0.85), rgba(238,244,255,0.92));">
+          <span class="icon-tile tone-amber" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          </span>
+          <h3>Evidentiary Checklist</h3>
+          <p class="text-muted" style="font-size: var(--font-size-sm);">
+            Strong reports help platform administrators act quickly while upholding due-process standards:
+          </p>
+          <ul class="auth-aside-list" style="margin-top: var(--space-3); font-size: var(--font-size-sm);">
+            <li>
+              <span class="auth-aside-check" aria-hidden="true">✔</span>
+              <span>Attach full email headers, payment demands, or offer attachments.</span>
+            </li>
+            <li>
+              <span class="auth-aside-check" aria-hidden="true">✔</span>
+              <span>Document exact sender domains, phone numbers, and timestamps.</span>
+            </li>
+            <li>
+              <span class="auth-aside-check" aria-hidden="true">✔</span>
+              <span>Evidence files are hashed (SHA-256) at ingestion for audit integrity.</span>
+            </li>
+          </ul>
+          <p class="form-hint" style="margin-top: var(--space-4); margin-bottom: 0;">
+            Rate limit: up to 5 submissions per hour per authenticated user.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span class="brand-wordmark">OFFERtrust</span>
+      <p>&copy; 2026 OFFERtrust. Reports reviewed by administrators &middot; 5 submissions/hour limit.</p>
+    </div>
+  </footer>
+
+  <div id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/report_page.js" defer></script>
+</body>
+</html>
