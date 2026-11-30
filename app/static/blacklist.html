@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Recruitment Fraud Blacklist — OFFERtrust</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="mobile-topbar">
+    <a href="/index.html" class="brand-link">
+      <span class="brand-mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+      <span class="brand-wordmark">OFFERtrust</span>
+    </a>
+    <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-sidebar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <span>Menu</span>
+    </button>
+  </div>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="site-sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand-row">
+          <a href="/index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">OFFERtrust</span>
+          </a>
+          <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close navigation menu">&times;</button>
+        </div>
+        <nav id="main-nav" class="site-nav" aria-label="Main Navigation"></nav>
+      </div>
+    </aside>
+
+    <div class="app-main-wrap">
+      <main id="main" class="site-main">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Public Registry</p>
+            <h1>Fraud Blacklist</h1>
+            <p class="lead">
+              Evidence-backed registry of fraudulent recruitment entities, fake appointment rings, and forged corporate domains.
+            </p>
+          </div>
+          <div class="page-header-actions">
+            <a href="/report.html" class="btn btn-danger-outline btn-sm">Report Fraud</a>
+          </div>
+        </div>
+
+        <!-- KPI & Policy Summary -->
+        <section class="kpi-grid" aria-label="Registry summary">
+          <div class="kpi-card">
+            <span class="kpi-icon tone-coral" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">Active Entries</div>
+              <div class="kpi-value" id="bl-kpi-total">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon tone-blue" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">Evidentiary Standard</div>
+              <div class="kpi-value" style="font-size: 1.15rem;">100% Verified Files</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon tone-emerald" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">Due Process</div>
+              <div class="kpi-value" style="font-size: 1.15rem;">Formal Appeals Open</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Visual Registry Analytics -->
+        <section class="analytics-grid" aria-label="Registry visual insights">
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h2 class="chart-card-title">Flagged Entity Mix</h2>
+                <p class="chart-card-sub">Breakdown of blacklisted targets on current page</p>
+              </div>
+            </div>
+            <div id="bl-type-chart"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h2 class="chart-card-title">Documentary Evidence Backing</h2>
+                <p class="chart-card-sub">Verified evidence files linked per entity category</p>
+              </div>
+            </div>
+            <div id="bl-evidence-chart"></div>
+          </article>
+        </section>
+
+        <section class="card" style="background-color: var(--color-brand-50); padding: var(--space-4) var(--space-5);">
+          <h2 style="font-size: var(--font-size-md); margin-bottom: 0.25rem;">Evidentiary Safeguard Standard</h2>
+          <p class="text-muted" style="font-size: var(--font-size-sm); margin: 0;">
+            No entity, domain, or recruiter is published here without verified documentary evidence accepted by platform administrators. Listed parties retain full due-process appeal rights.
+          </p>
+        </section>
+
+        <!-- Modern Registry Dossier List (No conventional table) -->
+        <section class="card" aria-labelledby="blacklist-heading" style="margin-bottom: 0;">
+          <div class="section-header-row">
+            <div>
+              <h2 id="blacklist-heading" style="margin-bottom: 0.2rem;">Verified Registry Entries</h2>
+              <p class="text-muted" style="margin-bottom: 0; font-size: var(--font-size-xs);">Evidence-backed fraud records with formal due-process appeal actions</p>
+            </div>
+            <div class="toolbar">
+              <div class="segmented-tabs" role="group" aria-label="Filter registry by entity type">
+                <button type="button" class="segmented-tab active" data-bl-type="" aria-pressed="true">All</button>
+                <button type="button" class="segmented-tab" data-bl-type="organization" aria-pressed="false">Organization</button>
+                <button type="button" class="segmented-tab" data-bl-type="domain" aria-pressed="false">Domain</button>
+                <button type="button" class="segmented-tab" data-bl-type="email" aria-pressed="false">Email</button>
+                <button type="button" class="segmented-tab" data-bl-type="recruiter" aria-pressed="false">Recruiter</button>
+              </div>
+              <div class="search-input-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <label for="blacklist-search" class="sr-only">Filter registry entries on this page</label>
+                <input type="search" id="blacklist-search" class="form-control" placeholder="Filter identifier or grounds...">
+              </div>
+            </div>
+          </div>
+
+          <div id="blacklist-empty-state" class="empty-state text-muted" style="display: none;">
+            <p>No active blacklist entries match the current view.</p>
+          </div>
+
+          <div id="blacklist-card-list" class="record-list" role="list" aria-label="Verified blacklist entries">
+            <!-- Populated dynamically by blacklist_page.js -->
+          </div>
+
+          <!-- Accessible Pagination -->
+          <nav aria-label="Blacklist pagination controls" style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-4); flex-wrap: wrap; gap: var(--space-2);">
+            <button type="button" id="prev-page-btn" class="btn btn-outline btn-sm" disabled aria-label="Go to previous page">
+              &larr; Previous
+            </button>
+            <span id="page-indicator" class="tabular-nums" style="font-weight: 700; font-size: var(--font-size-sm);">Page 1 of 1</span>
+            <button type="button" id="next-page-btn" class="btn btn-outline btn-sm" disabled aria-label="Go to next page">
+              Next &rarr;
+            </button>
+          </nav>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-inner">
+          <span class="brand-wordmark">OFFERtrust</span>
+          <p>&copy; 2026 OFFERtrust. Transparent, evidence-backed accountability protecting candidates.</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Slide-Out Appeal Drawer -->
+  <div id="panel-overlay" class="panel-overlay" aria-hidden="true"></div>
+
+  <aside
+    id="appeal-panel"
+    class="detail-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="appeal-entry-title"
+    aria-hidden="true"
+  >
+    <div class="panel-header">
+      <h2 id="appeal-entry-title" style="font-size: var(--font-size-lg); margin: 0;">Submit Formal Appeal</h2>
+      <button type="button" id="appeal-panel-close" class="panel-close-btn" aria-label="Close appeal panel">&times;</button>
+    </div>
+
+    <div id="appeal-panel-body">
+      <p class="lead" style="font-size: var(--font-size-sm);">
+        If you represent the organization or individual listed in this entry and believe it was created in error, provide a detailed explanation. Submitting an appeal updates the entry status to <code>under_appeal</code> for priority administrative re-adjudication.
+      </p>
+
+      <div id="appeal-status-msg" class="card status-banner-success" style="display: none;" role="status"></div>
+
+      <form id="appeal-form" novalidate style="margin-top: var(--space-4);">
+        <div class="form-group">
+          <label for="appeal-note" class="form-label">
+            Statement &amp; Grounds for Removal
+            <span class="required-indicator" aria-hidden="true">*</span>
+            <span class="sr-only">(required)</span>
+          </label>
+          <textarea
+            id="appeal-note"
+            class="form-textarea"
+            required
+            minlength="10"
+            maxlength="1000"
+            placeholder="Explain why this listing is incorrect (e.g., impersonator domain, resolved incident, authorized entity)..."
+            aria-describedby="appeal-hint"
+          ></textarea>
+          <span id="appeal-hint" class="form-hint">Between 10 and 1000 characters.</span>
+        </div>
+
+        <button type="submit" id="submit-appeal-btn" class="btn btn-primary" style="width: 100%;">
+          Submit Appeal
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <div id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/blacklist_page.js" defer></script>
+</body>
+</html>

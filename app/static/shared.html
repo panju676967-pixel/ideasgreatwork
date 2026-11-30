@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offers Shared With Me — OFFERtrust</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="mobile-topbar">
+    <a href="/index.html" class="brand-link">
+      <span class="brand-mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+      <span class="brand-wordmark">OFFERtrust</span>
+    </a>
+    <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-sidebar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <span>Menu</span>
+    </button>
+  </div>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="site-sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand-row">
+          <a href="/index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">OFFERtrust</span>
+          </a>
+          <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close navigation menu">&times;</button>
+        </div>
+        <nav id="main-nav" class="site-nav" aria-label="Main Navigation"></nav>
+      </div>
+    </aside>
+
+    <div class="app-main-wrap">
+      <main id="main" class="site-main">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Consent-Gated Disclosure Vault</p>
+            <h1>Shared Offers</h1>
+            <p class="lead">Inspect verified role and compensation disclosures authorized for your account under time-bound cryptographic consent.</p>
+          </div>
+          <div class="page-header-actions">
+            <span class="badge badge-evidence">Fernet Field-Scoped Access</span>
+          </div>
+        </div>
+
+        <!-- Redesigned Shared KPI Summary -->
+        <section class="kpi-grid" aria-label="Shared disclosure summary">
+          <div class="kpi-card">
+            <span class="kpi-icon tone-blue" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">Active Authorizations</div>
+              <div class="kpi-value" id="shared-kpi-count">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon tone-indigo" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">Total Disclosed Fields</div>
+              <div class="kpi-value" id="shared-kpi-fields">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon tone-amber" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">Expiring Within 14d</div>
+              <div class="kpi-value" id="shared-kpi-expiring">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon tone-emerald" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">Compensation Grants</div>
+              <div class="kpi-value" id="shared-kpi-comp">0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Visual Data Representations for Shared Disclosures -->
+        <section class="analytics-grid" aria-label="Shared disclosure analytics">
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h2 class="chart-card-title">Grant Validity Windows</h2>
+                <p class="chart-card-sub">Remaining consent lifespan across active authorizations</p>
+              </div>
+            </div>
+            <div id="shared-expiry-chart"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h2 class="chart-card-title">Authorized Field Coverage</h2>
+                <p class="chart-card-sub">Frequency of unlocked compensation &amp; role attributes</p>
+              </div>
+            </div>
+            <div id="shared-fields-chart"></div>
+          </article>
+        </section>
+
+        <!-- Redesigned Shared Split Workspace: Grant Cards + Live Decrypted Inspector -->
+        <section class="card" aria-labelledby="shared-heading" style="margin-bottom: 0;">
+          <div class="section-header-row">
+            <div>
+              <h2 id="shared-heading" style="margin-bottom: 0.2rem;">Active Disclosures</h2>
+              <p class="text-muted" style="margin-bottom: 0; font-size: var(--font-size-xs);">Select any disclosure card to decrypt approved fields in the vault inspector</p>
+            </div>
+            <div class="toolbar">
+              <div class="segmented-tabs" role="group" aria-label="Filter shared disclosures">
+                <button type="button" class="segmented-tab active" data-shared-filter="all" aria-pressed="true">All Grants</button>
+                <button type="button" class="segmented-tab" data-shared-filter="expiring" aria-pressed="false">Expiring (&le;14d)</button>
+                <button type="button" class="segmented-tab" data-shared-filter="compensation" aria-pressed="false">Compensation</button>
+              </div>
+              <div class="search-input-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <label for="shared-search" class="sr-only">Filter shared offers by ID or field</label>
+                <input type="search" id="shared-search" class="form-control" placeholder="Filter by offer # or field...">
+              </div>
+            </div>
+          </div>
+
+          <div id="shared-empty-state" class="empty-state text-muted" style="display: none;">
+            <p>No verified offers match the current filter or have been shared with your email account yet.</p>
+          </div>
+
+          <div class="shared-workspace" id="shared-workspace-grid">
+            <div id="shared-grants-list" class="record-list" role="list" aria-label="Active consent disclosures">
+              <!-- Populated dynamically by shared_page.js -->
+            </div>
+
+            <aside id="shared-live-inspector" class="shared-inspector-card shared-inspector-sticky" aria-live="polite" aria-label="Decrypted offer inspector">
+              <div id="shared-inspector-body">
+                <span class="icon-tile tone-blue" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <h3 style="margin-bottom: 0.35rem;">Decrypted Vault Inspector</h3>
+                <p class="text-muted" style="font-size: var(--font-size-sm); margin-bottom: 0;">
+                  Choose an active disclosure card to decrypt only the candidate-approved fields on the fly. Unapproved attributes remain cryptographically locked.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-inner">
+          <span class="brand-wordmark">OFFERtrust</span>
+          <p>&copy; 2026 OFFERtrust. Cryptographic consent enforcement prevents unauthorized disclosure.</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/shared_page.js" defer></script>
+</body>
+</html>
