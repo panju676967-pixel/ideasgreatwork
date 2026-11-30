@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Administration — OFFERtrust</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="mobile-topbar">
+    <a href="/index.html" class="brand-link">
+      <span class="brand-mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+      <span class="brand-wordmark">OFFERtrust</span>
+    </a>
+    <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-sidebar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <span>Menu</span>
+    </button>
+  </div>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="site-sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand-row">
+          <a href="/index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">OFFERtrust</span>
+          </a>
+          <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close navigation menu">&times;</button>
+        </div>
+        <nav id="main-nav" class="site-nav" aria-label="Main Navigation"></nav>
+      </div>
+    </aside>
+
+    <div class="app-main-wrap">
+      <main id="main" class="site-main">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Platform Governance</p>
+            <h1>Administration Portal</h1>
+            <p class="lead">Adjudicate fraud reports, verify documentary evidence, and publish evidence-backed blacklist entries.</p>
+          </div>
+          <div class="page-header-actions">
+            <a href="/blacklist.html" class="btn btn-outline btn-sm">Public Blacklist</a>
+          </div>
+        </div>
+
+        <!-- Governance KPI Strip -->
+        <section class="kpi-grid" aria-label="Governance summary">
+          <div class="kpi-card">
+            <span class="kpi-icon tone-amber" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">Reports in View</div>
+              <div class="kpi-value" id="admin-kpi-reports">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon tone-blue" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">With Evidence</div>
+              <div class="kpi-value" id="admin-kpi-evidence">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon tone-emerald" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div class="kpi-meta">
+              <div class="kpi-label">Accepted Evidence Pool</div>
+              <div class="kpi-value" id="admin-kpi-accepted">0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Governance Analytics -->
+        <section class="analytics-grid" aria-label="Governance visual telemetry">
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h2 class="chart-card-title">Report Evidence Readiness</h2>
+                <p class="chart-card-sub">Proportion of queued reports backed by documentary files</p>
+              </div>
+            </div>
+            <div id="admin-evidence-chart"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h2 class="chart-card-title">Target Category Breakdown</h2>
+                <p class="chart-card-sub">Offer-level vs company-level fraud reports</p>
+              </div>
+            </div>
+            <div id="admin-target-chart"></div>
+          </article>
+        </section>
+
+        <!-- Fraud Reports Adjudication Section (Card Stack Layout) -->
+        <section class="card" aria-labelledby="reports-heading">
+          <div class="section-header-row">
+            <div>
+              <h2 id="reports-heading" style="margin-bottom: 0.2rem;">Fraud Reports Queue</h2>
+              <p class="text-muted" style="margin-bottom: 0; font-size: var(--font-size-xs);">Adjudicate incoming incident reports and verify SHA-256 evidence hashes</p>
+            </div>
+            <div class="toolbar">
+              <div id="admin-status-tabs" class="segmented-tabs" role="group" aria-label="Filter fraud reports by status">
+                <button type="button" class="segmented-tab" data-report-status="" aria-pressed="false">All</button>
+                <button type="button" class="segmented-tab active" data-report-status="submitted" aria-pressed="true">Submitted</button>
+                <button type="button" class="segmented-tab" data-report-status="accepted" aria-pressed="false">Accepted</button>
+                <button type="button" class="segmented-tab" data-report-status="rejected" aria-pressed="false">Rejected</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="reports-empty-state" class="empty-state text-muted" style="display: none;">
+            <p>No fraud reports found matching the selected filter.</p>
+          </div>
+
+          <div id="reports-card-list" class="record-list" role="list" aria-label="Fraud reports list">
+            <!-- Populated dynamically by admin_page.js -->
+          </div>
+        </section>
+
+        <!-- Bottom Governance Split: Blacklist Creation + Appeals -->
+        <div class="workspace-split">
+          <section class="card" aria-labelledby="blacklist-create-heading" style="margin-bottom: 0;">
+            <h2 id="blacklist-create-heading" style="margin-bottom: 0.35rem;">Publish Blacklist Entry</h2>
+            <p class="text-muted" style="font-size: var(--font-size-sm);">
+              <strong>Evidentiary Safeguard:</strong> Every public listing requires at least one accepted report with verified documentary evidence.
+            </p>
+
+            <div id="blacklist-error-summary" class="alert-summary" role="alert" aria-atomic="true"></div>
+
+            <form id="blacklist-create-form" novalidate>
+              <div class="grid-2" style="margin-bottom: 0;">
+                <div class="form-group">
+                  <label for="entity-type" class="form-label">
+                    Entity Type
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                    <span class="sr-only">(required)</span>
+                  </label>
+                  <select id="entity-type" name="entity_type" class="form-select" required>
+                    <option value="organization">Organization / Company</option>
+                    <option value="recruiter">Recruiter / Impersonator</option>
+                    <option value="domain">Domain Name</option>
+                    <option value="email">Email Address</option>
+                    <option value="phone">Phone / WhatsApp</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="entity-identifier" class="form-label">
+                    Identifier
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                    <span class="sr-only">(required)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="entity-identifier"
+                    class="form-control"
+                    placeholder="e.g. scam-careers.com"
+                    required
+                  >
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="blacklist-reason" class="form-label">
+                  Grounds for Blacklisting
+                  <span class="required-indicator" aria-hidden="true">*</span>
+                  <span class="sr-only">(required)</span>
+                </label>
+                <input
+                  type="text"
+                  id="blacklist-reason"
+                  class="form-control"
+                  placeholder="e.g. Advance fee fraud soliciting security deposit"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="blacklist-evidence-summary" class="form-label">Public Evidence Summary</label>
+                <input
+                  type="text"
+                  id="blacklist-evidence-summary"
+                  class="form-control"
+                  placeholder="e.g. Supported by verified wire instructions and headers."
+                >
+              </div>
+
+              <fieldset>
+                <legend>Link Accepted Evidence Reports (Required)</legend>
+                <p class="form-hint" style="margin-bottom: var(--space-3);">Select documentary evidence backing this entry:</p>
+                <div id="evidence-reports-selector"></div>
+              </fieldset>
+
+              <button type="submit" id="create-blacklist-btn" class="btn btn-primary" style="width: 100%;">
+                Publish to Blacklist
+              </button>
+            </form>
+          </section>
+
+          <section class="card workspace-split-aside" aria-labelledby="appeals-heading" style="margin-bottom: 0;">
+            <h2 id="appeals-heading" style="margin-bottom: 0.35rem;">Due Process Appeals</h2>
+            <div id="appeals-container"></div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-inner">
+          <span class="brand-wordmark">OFFERtrust</span>
+          <p>&copy; 2026 OFFERtrust. Administrative actions logged to immutable append-only audit trails.</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Slide-Out Report Review Drawer -->
+  <div id="panel-overlay" class="panel-overlay" aria-hidden="true"></div>
+
+  <aside
+    id="review-report-panel"
+    class="detail-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="review-report-title"
+    aria-hidden="true"
+  >
+    <div class="panel-header">
+      <h2 id="review-report-title" style="font-size: var(--font-size-lg); margin: 0;">Adjudicate Fraud Report</h2>
+      <button type="button" id="review-report-close" class="panel-close-btn" aria-label="Close review panel">&times;</button>
+    </div>
+
+    <div id="review-report-body">
+      <div id="report-review-details"></div>
+
+      <form id="report-review-form" style="margin-top: var(--space-6);" novalidate>
+        <div id="review-error-summary" class="alert-summary" role="alert" aria-atomic="true"></div>
+
+        <fieldset>
+          <legend>Administrative Decision</legend>
+          <div class="radio-group">
+            <label class="choice-item">
+              <input type="radio" name="report_decision" value="accepted" required>
+              <span><strong>Accept Report:</strong> Documentary evidence verified. Eligible to back blacklist entries.</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="report_decision" value="rejected">
+              <span><strong>Reject Report:</strong> Inconclusive or unsubstantiated claim.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="report-admin-note" class="form-label">Adjudication Notes</label>
+          <textarea
+            id="report-admin-note"
+            class="form-textarea"
+            placeholder="e.g. Verified payment request email against corporate domain whois."
+          ></textarea>
+        </div>
+
+        <button type="submit" id="submit-review-btn" class="btn btn-primary" style="width: 100%;">
+          Submit Adjudication
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <div id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/admin_page.js" defer></script>
+</body>
+</html>
